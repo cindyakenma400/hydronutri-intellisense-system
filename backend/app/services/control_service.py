@@ -187,8 +187,10 @@ def apply_auto_irrigation(db: Session, reading) -> SystemControl:
     """
     Runs after every sensor upload. With auto mode on (dashboard) and
     automatic irrigation enabled (Settings):
-      - Starts the pump when soil moisture drops below moisture_trigger (45%)
-      - Stops the pump when soil moisture reaches moisture_stop (80%)
+      - Requires a crop to be selected (current_crop) — without one
+        the pump stays off even if moisture is below threshold.
+      - Starts the pump when soil moisture drops below moisture_trigger.
+      - Stops the pump when soil moisture reaches moisture_stop.
     """
     state = get_state(db)
 

@@ -4,7 +4,18 @@ from app.services.sensor_service import get_latest_sensor_reading
 from app.services.soil_assessment_service import assess_soil
 from app.services.irrigation_service import get_irrigation_status
 from app.services.fertilization_service import get_fertilizer_recommendation
+from app.models.settings import SystemSettings
 from app.ml.crop_rules import rank_crops
+
+
+def _get_settings(db: Session) -> SystemSettings:
+    settings = db.query(SystemSettings).first()
+    if settings is None:
+        settings = SystemSettings()
+        db.add(settings)
+        db.commit()
+        db.refresh(settings)
+    return settings
 
 
 def get_dashboard_summary(db: Session):
@@ -17,12 +28,16 @@ def get_dashboard_summary(db: Session):
     if sensor is None:
         return None
 
+    settings = _get_settings(db)
+
     soil_result = assess_soil(
         sensor.nitrogen,
         sensor.phosphorus,
         sensor.potassium,
         sensor.ph,
-        sensor.soil_moisture
+        sensor.soil_moisture,
+        crop=settings.current_crop,
+        ec=sensor.ec if sensor.ec is not None else None,
     )
 
     irrigation_result = get_irrigation_status(
