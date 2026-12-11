@@ -41,45 +41,45 @@ SUPPORTED_CROPS = ["tomato", "maize", "onion"]
 
 TREATMENTS = {
     # ---- Maize
-    "Maize fall armyworm": [
+    "Maize_Armyworm": [
         "Remove and destroy infested leaves and egg masses by hand.",
         "Apply Bt (Bacillus thuringiensis) spray on young larvae.",
         "Use neem-based insecticide as a natural control.",
     ],
-    "Maize_Common Rust": [
-        "Remove heavily infected leaves where practical.",
-        "Apply a foliar fungicide if infection is early and severe.",
-        "Plant rust-resistant maize varieties next season.",
-    ],
-    "Maize_Gray Leaf Spot": [
+    "Maize_Cercospora_Leaf_Spot_Gray": [
         "Improve airflow; avoid dense planting.",
         "Apply fungicide at first signs if conditions are humid.",
         "Rotate crops and bury residue.",
     ],
+    "Maize_Common_Rust": [
+        "Remove heavily infected leaves where practical.",
+        "Apply a foliar fungicide if infection is early and severe.",
+        "Plant rust-resistant maize varieties next season.",
+    ],
     "Maize_Healthy": [],
-    "Maize_Northern Leaf Blight": [
+    "Maize_Northern_Leaf_Blight": [
         "Remove crop debris after harvest to reduce spores.",
         "Apply fungicide at early lesion stage if severe.",
         "Rotate with a non-cereal crop.",
     ],
-    "Maize_Streak Virus": [
+    "Maize_Streak_Virus": [
         "Remove and destroy infected plants; no chemical cure.",
         "Control leafhoppers that transmit the virus.",
         "Plant early and use tolerant varieties.",
     ],
 
     # ---- Onion
-    "Onion_Alternaria_D": [
+    "Onion_Alternaria-D": [
         "Remove and destroy infected leaves promptly.",
         "Apply mancozeb or chlorothalonil fungicide preventively.",
         "Avoid overhead irrigation; water at the base.",
     ],
-    "Onion_Botrytis Leaf Blight": [
+    "Onion_Botrytis_Leaf_Blight": [
         "Remove affected leaves; avoid overhead irrigation.",
         "Improve spacing for airflow.",
         "Apply a recommended fungicide preventively in wet weather.",
     ],
-    "Onion_Bulb_blight_D": [
+    "Onion_Bulb_Blight-D": [
         "Remove and destroy affected bulbs immediately.",
         "Improve soil drainage and avoid waterlogging.",
         "Treat seed bulbs with a fungicide before planting.",
@@ -89,18 +89,18 @@ TREATMENTS = {
         "Ensure good drainage and avoid over-watering.",
         "Apply a soil drench fungicide; rotate crops for 3 years.",
     ],
-    "Onion_Downy_mildew": [
+    "Onion_Downy_Mildew": [
         "Remove and destroy infected foliage.",
         "Apply metalaxyl or mancozeb-based fungicide early.",
         "Improve spacing and avoid overhead watering.",
     ],
-    "Onion_Fusarium_D": [
+    "Onion_Fusarium-D": [
         "Remove and destroy infected plants and surrounding soil.",
         "Solarize soil before next planting season.",
         "Use disease-free seed and resistant varieties.",
     ],
-    "Onion_Healthy": [],
-    "Onion_Purple Blotch": [
+    "Onion_Healthy_Leaves": [],
+    "Onion_Purple_Blotch": [
         "Remove infected leaves early.",
         "Avoid leaf wetness; water at the base in the morning.",
         "Apply protective fungicide on a schedule in humid periods.",
@@ -110,60 +110,30 @@ TREATMENTS = {
         "Apply a sulphur-based or systemic fungicide.",
         "Improve airflow between plants and avoid excess nitrogen.",
     ],
-    "Onion_Stemphylium Leaf Blight": [
-        "Remove affected foliage promptly.",
-        "Reduce leaf wetness and improve drainage.",
-        "Apply an appropriate fungicide when symptoms begin.",
-    ],
-    "Onion_Yellow Dwarf Virus": [
-        "Remove and destroy infected plants; no cure.",
-        "Control aphids that spread the virus.",
-        "Use virus-free sets and resistant varieties.",
-    ],
 
     # ---- Tomato
-    "Tomato__Target_Spot": [
-        "Remove and destroy infected leaves.",
-        "Improve plant spacing for better airflow.",
-        "Apply chlorothalonil or copper-based fungicide.",
-    ],
-    "Tomato__Tomato_mosaic_virus": [
-        "Remove and destroy infected plants; no cure.",
-        "Disinfect tools and hands after handling infected plants.",
-        "Use resistant varieties and disease-free seed.",
-    ],
-    "Tomato_Bacterial Spot": [
+    "Tomato_Bacterial_Spot": [
         "Remove infected leaves and avoid working with wet plants.",
         "Use copper-based sprays early.",
         "Rotate crops next season; use disease-free seed.",
     ],
-    "Tomato_Early Blight": [
+    "Tomato_Early_Blight": [
         "Remove and destroy affected lower leaves.",
         "Avoid overhead watering; water at the base.",
         "Apply a copper-based or chlorothalonil fungicide.",
     ],
     "Tomato_Healthy": [],
-    "Tomato_Late_blight": [
-        "Remove and destroy infected plants immediately.",
-        "Apply metalaxyl or copper-based fungicide preventively.",
-        "Avoid overhead watering and improve airflow.",
+    "Tomato_Mosaic_Virus": [
+        "Remove and destroy infected plants; no cure.",
+        "Disinfect tools and hands after handling infected plants.",
+        "Use resistant varieties and disease-free seed.",
     ],
-    "Tomato_Leaf_Mold": [
-        "Improve ventilation; reduce humidity in the growing area.",
-        "Remove infected leaves promptly.",
-        "Apply a fungicide if spread is severe.",
-    ],
-    "Tomato_Septoria Leaf Spot": [
+    "Tomato_Septoria_Leaf_Spot": [
         "Pick off spotted leaves promptly.",
         "Mulch to stop soil splash onto leaves.",
         "Apply a suitable fungicide if spread continues.",
     ],
-    "Tomato_Spider_mites_Two_spotted_spider_mite": [
-        "Spray plants with a strong jet of water to dislodge mites.",
-        "Apply neem oil or insecticidal soap.",
-        "Introduce predatory mites as biological control.",
-    ],
-    "Tomato_Yellow Leaf Curl Virus": [
+    "Tomato_YelloLeaf_Curl_Virus": [
         "Remove and destroy infected plants; there is no cure.",
         "Control whiteflies, which spread the virus.",
         "Use resistant varieties and insect netting next cycle.",
@@ -304,7 +274,7 @@ def analyze_image(db: Session, filename: str, contents: bytes,
     else:
         label, confidence = prediction
         detected_crop = _extract_crop(label)
-        is_healthy = label.lower().endswith("healthy")
+        is_healthy = "healthy" in label.lower()
         is_unknown = label == "Unknown"
 
         if is_unknown or confidence < CONFIDENCE_THRESHOLD:
