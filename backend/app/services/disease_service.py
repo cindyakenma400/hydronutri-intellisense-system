@@ -69,7 +69,7 @@ TREATMENTS = {
     ],
 
     # ---- Onion
-    "Onion_Alternaria-D": [
+    "Onion_Alternaria_D": [
         "Remove and destroy infected leaves promptly.",
         "Apply mancozeb or chlorothalonil fungicide preventively.",
         "Avoid overhead irrigation; water at the base.",
@@ -79,25 +79,10 @@ TREATMENTS = {
         "Improve spacing for airflow.",
         "Apply a recommended fungicide preventively in wet weather.",
     ],
-    "Onion_Bulb_Blight-D": [
-        "Remove and destroy affected bulbs immediately.",
-        "Improve soil drainage and avoid waterlogging.",
-        "Treat seed bulbs with a fungicide before planting.",
-    ],
-    "Onion_Bulb_Rot": [
-        "Remove infected bulbs and surrounding soil.",
-        "Ensure good drainage and avoid over-watering.",
-        "Apply a soil drench fungicide; rotate crops for 3 years.",
-    ],
     "Onion_Downy_Mildew": [
         "Remove and destroy infected foliage.",
         "Apply metalaxyl or mancozeb-based fungicide early.",
         "Improve spacing and avoid overhead watering.",
-    ],
-    "Onion_Fusarium-D": [
-        "Remove and destroy infected plants and surrounding soil.",
-        "Solarize soil before next planting season.",
-        "Use disease-free seed and resistant varieties.",
     ],
     "Onion_Healthy_Leaves": [],
     "Onion_Purple_Blotch": [
@@ -105,10 +90,10 @@ TREATMENTS = {
         "Avoid leaf wetness; water at the base in the morning.",
         "Apply protective fungicide on a schedule in humid periods.",
     ],
-    "Onion_Rust": [
-        "Remove and destroy infected leaves.",
-        "Apply a sulphur-based or systemic fungicide.",
-        "Improve airflow between plants and avoid excess nitrogen.",
+    "Onion_Stemphylium_Leaf_Blight": [
+        "Remove affected foliage promptly.",
+        "Reduce leaf wetness and improve drainage.",
+        "Apply an appropriate fungicide when symptoms begin.",
     ],
 
     # ---- Tomato
