@@ -1,6 +1,9 @@
+from typing import Optional
+
 from fastapi import APIRouter
 from fastapi import Depends
 from fastapi import HTTPException
+from fastapi import Query
 
 from sqlalchemy.orm import Session
 
@@ -30,6 +33,10 @@ router = APIRouter(
     response_model=SoilAssessmentResponse
 )
 def analyze_soil(
+    crop: Optional[str] = Query(
+        None,
+        description="Crop type for crop-specific scoring (Tomato, Onion, Maize)"
+    ),
     db: Session = Depends(get_db)
 ):
 
@@ -49,7 +56,9 @@ def analyze_soil(
         sensor.phosphorus,
         sensor.potassium,
         sensor.ph,
-        sensor.soil_moisture
+        sensor.soil_moisture,
+        crop=crop,
+        ec=sensor.ec if hasattr(sensor, "ec") else None,
     )
 
     assessment = save_soil_assessment(
