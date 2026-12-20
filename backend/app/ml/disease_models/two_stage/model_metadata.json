@@ -1,0 +1,63 @@
+{
+  "project": "HydroNutri IntelliSense",
+  "architecture": "two_stage_mobilenetv2",
+  "stage_1_model": "leaf_gate_model.tflite",
+  "stage_1_output": "sigmoid probability that image is a supported maize/onion/tomato leaf",
+  "stage_1_supported_leaf_threshold": 0.023372789844870567,
+  "stage_2_model": "disease_model.tflite",
+  "stage_2_confidence_threshold": 0.3799999999999999,
+  "input_shape": [
+    224,
+    224,
+    3
+  ],
+  "input_color": "RGB",
+  "input_pixel_range": [
+    0,
+    255
+  ],
+  "preprocessing": "resize_with_pad to 224x224; model embeds Rescaling(1/127.5, offset=-1)",
+  "disease_class_names_in_output_order": [
+    "Maize_Armyworm",
+    "Maize_Cercospora_Leaf_Spot_Gray",
+    "Maize_Common_Rust",
+    "Maize_Healthy",
+    "Maize_Northern_Leaf_Blight",
+    "Maize_Streak_Virus",
+    "Onion_Alternaria_D",
+    "Onion_Botrytis_Leaf_Blight",
+    "Onion_Downy_Mildew",
+    "Onion_Healthy",
+    "Onion_Purple_Blotch",
+    "Onion_Stemphylium_Leaf_Blight",
+    "Tomato_Bacterial_Spot",
+    "Tomato_Early_Blight",
+    "Tomato_Healthy",
+    "Tomato_Mosaic_Virus",
+    "Tomato_Septoria_Leaf_Spot",
+    "Tomato_YelloLeaf_Curl_Virus"
+  ],
+  "physical_folder_to_model_label": {
+    "Maize_Armyworm": "Maize_Armyworm",
+    "Maize_Cercospora_Leaf_Spot_Gray": "Maize_Cercospora_Leaf_Spot_Gray",
+    "Maize_Common_Rust": "Maize_Common_Rust",
+    "Maize_Healthy": "Maize_Healthy",
+    "Maize_Northern_Leaf_Blight": "Maize_Northern_Leaf_Blight",
+    "Maize_Streak_Virus": "Maize_Streak_Virus",
+    "Onion_Alternaria_D": "Onion_Alternaria_D",
+    "Onion_Botrytis_Leaf_Blight": "Onion_Botrytis_Leaf_Blight",
+    "Onion_Downy_Mildew": "Onion_Downy_Mildew",
+    "Onion_Healthy": "Onion_Healthy",
+    "Onion_Purple_Blotch": "Onion_Purple_Blotch",
+    "Onion_Stemphylium_Leaf_Blight": "Onion_Stemphylium_Leaf_Blight",
+    "Tomato_Bacterial_Spot": "Tomato_Bacterial_Spot",
+    "Tomato_Early_Blight": "Tomato_Early_Blight",
+    "Tomato_Healthy": "Tomato_Healthy",
+    "Tomato__Tomato_Mosaic_Virus": "Tomato_Mosaic_Virus",
+    "Tomato_Septoria_Leaf_Spot": "Tomato_Septoria_Leaf_Spot",
+    "Tomato_YellowLeaf__Curl_Virus": "Tomato_YelloLeaf_Curl_Virus",
+    "Unknown": "Unknown"
+  },
+  "unknown_result_label": "Unknown",
+  "deployment_note": "Run leaf_gate_model first. If gate score is below threshold return Unknown. Otherwise run disease_model. If max disease probability is below stage 2 threshold return Unknown."
+}
