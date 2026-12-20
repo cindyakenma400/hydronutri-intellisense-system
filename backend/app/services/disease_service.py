@@ -472,39 +472,7 @@ def _preprocess(contents: bytes):
 
 # ------------------------------------------------------------ inference
 
-def _run_inference(contents: bytes):
-    """
-    Runs the complete two-stage disease detection pipeline.
-
-    Stage 1:
-        Checks whether the image contains a supported crop leaf.
-
-    Stage 2:
-        Identifies the disease or healthy class.
-
-    Returns None if required model files are unavailable.
-    """
-
-    bundle = _load_model()
-
-    if not bundle:
-        return None
-
-    # Prepare the image once for both models.
-    data = _preprocess(contents)
-
-    # ==========================================================
-    # STAGE 1: LEAF VALIDATION
-    # ==========================================================
-
-    leaf_interpreter = bundle["leaf_interpreter"]
-
-    leaf_interpreter.set_tensor(
-        bundle["leaf_input"]["index"],
-        data,
-    )
-
-    leaf_interpreter.invoke()
+2
 
     leaf_score = float(
         leaf_interpreter.get_tensor(
@@ -531,7 +499,7 @@ def _run_inference(contents: bytes):
         return {
             "label": "Unknown",
             "crop": "Unknown",
-            "confidence": 0.0,
+           "confidence": round((1.0 - leaf_score) * 100.0, 1),
             "reason": "unsupported",
         }
 
