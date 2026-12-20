@@ -1,0 +1,2 @@
+0 Unknown_or_unsupported_image
+1 Supported_maize_onion_or_tomato_leaf
