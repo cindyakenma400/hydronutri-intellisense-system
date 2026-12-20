@@ -3,7 +3,7 @@
   "architecture": "two_stage_mobilenetv2",
   "stage_1_model": "leaf_gate_model.tflite",
   "stage_1_output": "sigmoid probability that image is a supported maize/onion/tomato leaf",
-  "stage_1_supported_leaf_threshold": 0.023372789844870567,
+  "stage_1_supported_leaf_threshold": 0.5,
   "stage_2_model": "disease_model.tflite",
   "stage_2_confidence_threshold": 0.3799999999999999,
   "input_shape": [

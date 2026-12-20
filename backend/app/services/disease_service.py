@@ -531,7 +531,7 @@ def _run_inference(contents: bytes):
         return {
             "label": "Unknown",
             "crop": "Unknown",
-            "confidence": 0.0,
+            "confidence": round((1.0 - leaf_score) * 100.0, 1),
             "reason": "unsupported",
         }
 
